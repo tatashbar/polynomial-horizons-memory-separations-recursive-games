@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version v1.1, 14 December 2026. Not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.25183884 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25183885 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25183884 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.25193560 . Version 1.0: https://doi.org/10.5281/zenodo.25183885 .
 
 Earlier version. This paper revises *Approximate Nash Equilibrium Without Observable Mixing: An
 Existence Theorem for Binary Three-Player Games with Two Live States*, version 1.3 (13 December
