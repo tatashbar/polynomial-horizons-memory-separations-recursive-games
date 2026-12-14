@@ -1,0 +1,1 @@
+PASS: rows, weighted condition with weights 1, components of the graph, the identity for Q, and exact payoffs of the profile from both live states.

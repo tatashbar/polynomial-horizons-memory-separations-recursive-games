@@ -1,0 +1,1 @@
+graph condition examples: crosses, closed sets, cyclic rescaling and dilation PASS

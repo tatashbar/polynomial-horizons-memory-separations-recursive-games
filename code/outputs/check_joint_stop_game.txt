@@ -1,0 +1,2 @@
+PASS: rows, threshold of the lemma on joint stops at a calm history, joint-stop inequality, and weight inequalities.
+xi=1/4, q0=1/4352, chi=1/131072, nu=9/69632

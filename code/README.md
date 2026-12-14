@@ -5,13 +5,19 @@ rational arithmetic, the literal payoff table of the fixed two-live-state game, 
 profiles built on it, the two examples on payoff tracking, a set of elementary identities and
 inequalities used in the proof of the polynomial bound, finite identities used in the proof of the
 cubic horizon under persistent crossings, the cases of the lemma "programs for one run" of the
-appendix on finite proper interfaces on generated instances, and the game of the appendix on
-discounted branches. No program is a solver, and no program checks a statement about all games, all
-profiles or all horizons. In particular the lower bounds Theta(eps^-3) and Theta(eps^-4) (and the
-exponents k+1 and 2^k) are proved in the paper and are not inferred from any computation here, and no
-program checks the polynomial bound, the quadratic horizon for one live state, the cubic horizon
-under persistent crossings, the theorem on finite interfaces or the main statement of the example on
-discounted branches.
+appendix on finite proper interfaces on generated instances, the game of the appendix on
+discounted branches, and (added in version 1.2) examples for the quadratic horizons without a closed
+set of live states, finite identities for the fixed game in which stopping by all three players is
+better for everyone, the example game of the section on the weighted graph of the natives, and the two
+examples of the appendix on certified intervals. No program is a solver, and no program checks a
+statement about all games, all profiles or all horizons. In particular the lower bounds
+Theta(eps^-3) and Theta(eps^-4) (and the exponents k+1 and 2^k), the lower bound for the game in
+which stopping by all three players is better for everyone and the lower bound for the example game of the
+weighted-graph section are proved in the paper and are not inferred from any computation here, and
+no program checks the polynomial bound, the quadratic horizons, the weighted-graph bound, the cubic
+horizon under persistent crossings, the theorem on finite interfaces, the main statement of the
+example on discounted branches or the theorem on certified intervals; no program carries out the
+procedure of that appendix.
 
 ## Requirements and how to run
 
@@ -29,7 +35,9 @@ discounted branches.
   comparison in the introduction, the explicit bounds of the two profiles, the payoff-tracking
   examples and the reset-DAG construction) or check the finite steps of the results added in version
   1.1 (`check_crossing_identities.py`, `check_interface_cases.py`,
-  `check_discounted_branch_example.py`); they are described after the other five programs. Exact
+  `check_discounted_branch_example.py`) and in version 1.2 (`check_graph_condition_examples.py`,
+  `check_joint_stop_game.py`, `check_weighted_condition_example.py`,
+  `check_signed_cutoff_example.py`); they are described after the other five programs. Exact
   rational or integer arithmetic is used everywhere except in `check_family_horizons_float.py`,
   whose horizon scan is in floating point, as the paper states (`check_interface_cases.py` also
   turns one exact number into a decimal for printing).
@@ -327,3 +335,110 @@ profiles, which is proved in the paper.
 Command: `python3 check_discounted_branch_example.py`. Expected last line:
 `PASS: table, class, all-Q profile, branch at d = 0, constants of part (b), occupation identity, pure stationary equilibria`.
 Run time: about 3 s.
+
+## check_graph_condition_examples.py
+
+Examples for the section "Quadratic horizons from the transition graph" (rewritten in version 1.2), in
+exact rational arithmetic:
+
+1. on three small games given by the absorption and crossing probabilities of their rows (two
+   without and one with a closed set of live states), the numbers phi_j(u), the largest probability
+   of at least j crosses from u, of the recursion of the section, and the sets K_j of the proposition
+   on crosses between live states up to the point where they stop changing;
+2. on one example of the cyclic case (shares 1/400, 1/600, 1/800 and p = 1/50), the rescaled shares
+   and the modified prizes of the lemma on cyclic witnesses, the equations of the shares before and
+   after rescaling, and that the modified prizes differ from the original ones by less than p;
+3. on one product near a dry edge, the decomposition of Step 2 of the proof of the lemma on slow
+   stationary products: after the rates of two players are multiplied by p/r, the expected gain of a
+   label of the third player is the old linear term times p/r plus a term of second order, and the
+   absorption probability is at least p/3.
+
+Not checked: any statement about all games, the structure theorem of Solan (1999), or any other
+step of a proof; the program decides nothing about approximate equilibria.
+
+Command: `python3 check_graph_condition_examples.py`. Expected last line:
+`graph condition examples: crosses, closed sets, cyclic rescaling and dilation PASS`.
+Run time: under 1 s.
+
+## check_joint_stop_game.py
+
+Finite identities for the game G_2^+ of the section "A fixed game in which stopping by all three
+players is better for everyone" (new in version 1.2): the transitions of G_2, the third player of a pair stop
+receives 16 + 1/4, and the stop by all three players pays 16 + 2^-17 to everyone. In exact rational
+arithmetic the program checks
+
+1. that the stop by all three players pays more than 16 to every player, and the identity
+   16 + x - 2y + (1 + 2^-17)xy for the payoff of a player who plays Q (a live outcome credited 16)
+   at the four vertices of the other players' labels (both sides are multi-affine);
+2. the numerical inequality in the proof of the lemma on joint stops, with the constants
+   xi = 1/4, q0 = 1/4352, chi = 2^-17 and nu = 9/69632;
+3. the inequality (1 - xi)u2 - 3 chi u3 >= nu(u2 + u3) at every vertex of each box in which one
+   player's probability of Q is at most 1 - q0 (the difference is multi-affine, so its minimum over a
+   box is attained at a vertex);
+4. the two inequalities of the lemma on weights at their breakpoints, for four choices of the
+   horizons.
+
+Not checked: the security bound, the martingale and maximal-inequality steps, the lemmas on the
+loss budget and the delay window, the lemma on weights for other horizons, and the lower bound of
+the theorem, which concerns all profiles and is proved in the paper; nor the regrets of the one-bit
+profile, part (d) of the theorem or the proposition on the natives, the weighted condition and
+persistent crossings; the program enumerates no strategies. The regrets of the one-bit profile in G_2^+ equal those in G_2 (proved in the paper), so
+the values of `check_fixed_game_least_horizons.py` apply to it.
+
+Command: `python3 check_joint_stop_game.py`. Expected output (two lines):
+`PASS: rows, threshold of the lemma on joint stops at a calm history, joint-stop inequality, and weight inequalities.` and
+`xi=1/4, q0=1/4352, chi=1/131072, nu=9/69632`.
+Run time: under 1 s.
+
+## check_weighted_condition_example.py
+
+The game G_w of the section "A bound from a weighted graph of the players' own min-max payoffs"
+(new in version 1.2): two live states s and t; at s all-W stays, one Q is absorbed with
+(16, 16, 16), a pair {i, i+1} is absorbed with 17 to i, 14 to i+1 and 16 to i+2, and three Q's move
+to t or are absorbed with (15, 14, 13), each with probability 1/2; at t every row moves to s or is
+absorbed with (14, 16, 18), each with probability 1/2. With the natives (16, 16, 16) at s and
+(15, 16, 17) at t given as inputs (the program does not compute them; the paper proves that they
+are the natives), it checks in exact arithmetic
+
+1. the sixteen rows (probabilities sum to one, terminal payoffs in [13, 18]);
+2. the weighted native condition with all weights 1, with deficits 0, 0, 1, 3 at s (by the number
+   of Q's) and 0 at t;
+3. the graph of states with equal natives linked by moves without absorption: its only edge is
+   s -> s, so its strongly connected components have one state each (Upsilon = 1);
+4. the identity 16 + x - 2y for the value of Q at s, with the natives credited at live states, on a
+   grid of the other players' probabilities;
+5. for the stationary profile in which player 1 plays Q with probability p at s and all other labels
+   are W (p = 1/9, 1/31, 1/100): the honest payoffs, the best payoff of each player (by the
+   optimality equation and a stationary deviation that attains it), E[tau] = 1/p from s and
+   1 + 1/(2p) from t, and the exact honest and best payoffs at the horizons n = 1, 2, 7, 22, 64, with
+   (best - honest)/n <= p + 18 E[tau]/n.
+
+Not checked: that the inputs are the natives, the lower bound of order eps^-2 for this game, the
+general theorem of the section, or any other game.
+
+Command: `python3 check_weighted_condition_example.py`. Expected last line:
+`PASS: rows, weighted condition with weights 1, components of the graph, the identity for Q, and exact payoffs of the profile from both live states.`
+Run time: about 1 s.
+
+## check_signed_cutoff_example.py
+
+The two examples of the appendix "Certified intervals for the least regret from a given horizon"
+(new in version 1.2), whose games have signed terminal payoffs, in exact rational arithmetic:
+
+1. example (b), one live state and one player with two labels absorbed with probability 1/3 or 2/3
+   and terminal payoff -1: for every horizon n = 1, ..., 50 the best total payoff by backward
+   induction, that the label with probability 1/3 is optimal at every step, the closed form
+   -sum_{t<n}(1 - (2/3)^t), and that the best average lies above the eventual value -1 by at most
+   3/n (the occupation bound of the appendix's lemma on finite public controllers);
+2. example (a), absorption probability 1/2 and terminal payoff -1: for n = 1, ..., 50 the average
+   payoff equals -1 + 2(1 - 2^-n)/n, so it lies above the eventual payoff;
+3. one instance of the inequality of Step 5 of the proof of the theorem of the appendix, at four
+   horizons.
+
+Not checked: any statement of the appendix for other games or horizons, the lower end points by
+quantifier elimination, the construction of the theorem, or the procedure of the corollary; no
+program carries out that procedure.
+
+Command: `python3 check_signed_cutoff_example.py`. Expected last line:
+`Examples (a) and (b) for horizons 1 to 50 and one instance of the inequality of Step 5: all exact checks hold.`
+Run time: under 1 s.
