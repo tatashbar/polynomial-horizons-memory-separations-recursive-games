@@ -1,0 +1,34 @@
+{
+  "title": "How Long Does Approximate Equilibrium Take? Polynomial Horizons and Sharp Memory Separations in Recursive Stochastic Games",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-14",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>A profile of a recursive stochastic game is a uniform &epsilon;-equilibrium if, beyond some horizon, no player gains more than &epsilon; in average payoff from a unilateral deviation at any longer horizon. Existence theorems give such profiles but say neither how long the horizon must be nor how much memory the profile needs. This paper studies both questions for three-player recursive games with two live states, two actions per player at each live state and terminal payoffs in [0,1]. States and realized actions are public; the probabilities with which actions are drawn are not. Let &kappa; be the least positive probability of holding, crossing or absorbing in the kernel in which each row's absorbing outcomes are merged. (1) For every &epsilon; and initial live state a single independent profile with a finite public controller of at most C(&epsilon;&kappa;)<sup>&minus;D</sup> modes has regret at most &epsilon; at every horizon n &ge; C(&epsilon;&kappa;)<sup>&minus;D</sup> and tracks its own expected payoff; C and D are universal and no value of D is obtained. (2) On one fixed deterministic game of this class the least horizon is of order &epsilon;<sup>&minus;3</sup> for unrestricted independent play, attained with one bit that records actual action history, and of order &epsilon;<sup>&minus;4</sup> when prescribed play uses fresh draws that depend only on the date and the physical state; deviations may use the full history in both cases. (3) A family with k live states gives the exponents k+1 and 2<sup>k</sup>; on reset-DAG games the unrestricted exponents are set by the shortest route of singleton moves to a stop. (4) If regret is combined with tracking of the profile's own payoff, a horizon linear in 1/&epsilon; is possible exactly when some exact equilibrium has finite payoff-weighted expected absorption time.</p><p><strong>Status.</strong> Version v1.0, 14 December 2026. Not yet peer reviewed. Results (1) to (4) are proved in the text. Result (1) rests on a bound of the same form for games with one live state, proved in the paper. The programs check, in exact rational arithmetic, the table of the fixed game, explicit profiles, two examples and elementary steps of the proof; they are not proofs.</p><p><strong>Limits.</strong> The exponents in (2) and (3) are proved for constructed games only; they give the lower bound D &ge; 3 for (1) and no upper bound; the paper does not claim that the general bound is cubic. The bit is a function of the public history; the paper does not claim that it must be public or that one bit is the least memory needed. The date-and-state bounds say nothing about mixtures of such plans held as private seeds or about other hidden memory, and correlated profiles are not covered. The separations are asymptotic and their constants are not computed: at moderate tolerances an explicit stationary date-and-state profile has a much shorter horizon than the one-bit profile of the proof. For reset-DAG games the exponent of date-and-state play is not determined.</p><p><strong>Earlier version and related work.</strong> This paper revises version 1.3 of <em>Approximate Nash Equilibrium Without Observable Mixing: An Existence Theorem for Binary Three-Player Games with Two Live States</em> (13 December 2026), which remains available at doi:10.5281/zenodo.25175666. The qualitative existence result of version 1.3 is contained in a broader theorem, for all finite stochastic games with public states and realized actions, made public earlier by Y. O. Schiffner (Lean 4 formalization, doi:10.5281/zenodo.25130585, 12 December 2026); that theorem does not bound the horizon. The existence proof of version 1.3 was developed independently; this is not a claim of earlier release.</p><p><strong>Programs.</strong> The programs and their saved outputs are at https://github.com/tatashbar/polynomial-horizons-memory-separations-recursive-games, in the folder code/, whose README gives the command of each program and what it checks; the saved outputs are in code/outputs/. The paper and its LaTeX source are in the folder paper/.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "stochastic games",
+    "recursive games",
+    "uniform equilibrium",
+    "horizon bounds",
+    "finite memory",
+    "unobserved mixing",
+    "approximate equilibrium",
+    "date-and-state strategies"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "v1.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25175666",
+      "relation": "continues",
+      "scheme": "doi"
+    }
+  ]
+}

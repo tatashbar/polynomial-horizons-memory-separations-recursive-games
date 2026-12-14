@@ -1,0 +1,29 @@
+one-bit k=1 eps=1: E[tau] from levels 1..k = ['4'] <= k p^-k = 4; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 85.3333
+one-bit k=1 eps=1/2: E[tau] from levels 1..k = ['8'] <= k p^-k = 8; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 341.333
+one-bit k=1 eps=1/10: E[tau] from levels 1..k = ['40'] <= k p^-k = 40; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 8533.33
+one-bit k=2 eps=1: E[tau] from levels 1..k = ['20', '16'] <= k p^-k = 32; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 682.667
+one-bit k=2 eps=1/2: E[tau] from levels 1..k = ['72', '64'] <= k p^-k = 128; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 5461.33
+one-bit k=2 eps=1/10: E[tau] from levels 1..k = ['1640', '1600'] <= k p^-k = 3200; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 682667
+one-bit k=3 eps=1: E[tau] from levels 1..k = ['84', '80', '64'] <= k p^-k = 192; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 4096
+one-bit k=3 eps=1/2: E[tau] from levels 1..k = ['584', '576', '512'] <= k p^-k = 1536; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 65536
+one-bit k=3 eps=1/10: E[tau] from levels 1..k = ['65640', '65600', '64000'] <= k p^-k = 192000; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 4.096e+07
+one-bit k=4 eps=1: E[tau] from levels 1..k = ['340', '336', '320', '256'] <= k p^-k = 1024; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 21845.3
+one-bit k=4 eps=1/2: E[tau] from levels 1..k = ['4680', '4672', '4608', '4096'] <= k p^-k = 16384; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 699051
+one-bit k=4 eps=1/10: E[tau] from levels 1..k = ['2625640', '2625600', '2624000', '2560000'] <= k p^-k = 10240000; honest payoff 16; ordinary best <= L + p; p + L max E[tau]/n <= eps at n = (64/3) k 4^k eps^-(k+1) = 2.18453e+09
+stationary k=1 eps=1 delta=eps/(8k): honest payoff >= L - 0.0473 (bound L - 2k delta = L - 0.25); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 3.03, bound 5)
+stationary k=1 eps=1/2 delta=eps/(8k): honest payoff >= L - 0.0222 (bound L - 2k delta = L - 0.125); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 5.681, bound 9)
+stationary k=1 eps=1/10 delta=eps/(8k): honest payoff >= L - 0.00422 (bound L - 2k delta = L - 0.025); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 27, bound 41)
+stationary k=1 eps=1/10 delta=eps/(64k): honest payoff >= L - 0.000522 (bound L - 2k delta = L - 0.00313); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 213.7, bound 321)
+stationary k=2 eps=1 delta=eps/(8k): honest payoff >= L - 0.029 (bound L - 2k delta = L - 0.25); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 483.5, bound 2050)
+stationary k=2 eps=1/2 delta=eps/(8k): honest payoff >= L - 0.0142 (bound L - 2k delta = L - 0.125); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 3735, bound 1.639e+04)
+stationary k=2 eps=1/10 delta=eps/(8k): honest payoff >= L - 0.00279 (bound L - 2k delta = L - 0.025); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 4.571e+05, bound 2.048e+06)
+stationary k=2 eps=1/10 delta=eps/(64k): honest payoff >= L - 0.000347 (bound L - 2k delta = L - 0.00313); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 2.331e+08, bound 1.049e+09)
+stationary k=3 eps=1 delta=eps/(8k): honest payoff >= L - 0.0205 (bound L - 2k delta = L - 0.25); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 1.744e+08, bound 1.72e+09)
+stationary k=3 eps=1/2 delta=eps/(8k): honest payoff >= L - 0.0101 (bound L - 2k delta = L - 0.125); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 2.201e+10, bound 2.202e+11)
+stationary k=3 eps=1/10 delta=eps/(8k): honest payoff >= L - 0.00201 (bound L - 2k delta = L - 0.025); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 1.703e+15, bound 1.72e+16)
+stationary k=3 eps=1/10 delta=eps/(64k): honest payoff >= L - 0.000251 (bound L - 2k delta = L - 0.00313); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 3.563e+21, bound 3.607e+22)
+stationary k=4 eps=1 delta=eps/(8k): honest payoff >= L - 0.0157 (bound L - 2k delta = L - 0.25); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 4.748e+20, bound 9.445e+21)
+stationary k=4 eps=1/2 delta=eps/(8k): honest payoff >= L - 0.00778 (bound L - 2k delta = L - 0.125); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 1.541e+25, bound 3.095e+26)
+stationary k=4 eps=1/10 delta=eps/(8k): honest payoff >= L - 0.00155 (bound L - 2k delta = L - 0.025); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 4.672e+35, bound 9.445e+36)
+stationary k=4 eps=1/10 delta=eps/(64k): honest payoff >= L - 0.000193 (bound L - 2k delta = L - 0.00313); ordinary best <= L; E[tau] <= k(1 + 2^-k delta^-(2^k-1)) (largest E[tau] 1.641e+49, bound 3.323e+50)
+PASS: explicit bounds of the one-bit and stationary profiles, k = 1..4

@@ -1,0 +1,6 @@
+eps=1/8: one-bit p=1/12, cutoff 59904, least N about 59167, N*eps^3 = 115.6 | stationary r1=3/64 r2=9/64, cutoff 9403, least N about 1463, N*eps^4 = 0.36
+eps=1/12: one-bit p=1/18, cutoff 196992, least N about 195871, N*eps^3 = 113.4 | stationary r1=13/576 r2=5/48, cutoff 39528, least N about 6147, N*eps^4 = 0.30
+eps=1/16: one-bit p=1/24, cutoff 460800, least N about 459294, N*eps^3 = 112.1 | stationary r1=13/1024 r2=5/64, cutoff 114398, least N about 19338, N*eps^4 = 0.30
+crossover estimate from the constants at eps=1/16: eps = 0.295/112.1 = 1/380; divided by 17: 1.55e-04
+with the constants rounded to 0.30 and 112: eps = 1/373; divided by 17: 1.58e-04
+DONE: floating-point least horizons of the two families

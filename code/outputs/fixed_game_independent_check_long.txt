@@ -1,0 +1,36 @@
+Table rows (players 1,2,3; W = action 0, Q = action 1):
+  level 1  WWW  live, to level 1  agrees
+  level 1  WWQ  live, to level 2  agrees
+  level 1  WQW  live, to level 2  agrees
+  level 1  WQQ  stop, pays (16, 17, 14)  agrees
+  level 1  QWW  live, to level 2  agrees
+  level 1  QWQ  stop, pays (14, 16, 17)  agrees
+  level 1  QQW  stop, pays (17, 14, 16)  agrees
+  level 1  QQQ  stop, pays (15, 15, 15)  agrees
+  level 2  WWW  live, to level 1  agrees
+  level 2  WWQ  stop, pays (16, 16, 16)  agrees
+  level 2  WQW  stop, pays (16, 16, 16)  agrees
+  level 2  WQQ  stop, pays (16, 17, 14)  agrees
+  level 2  QWW  stop, pays (16, 16, 16)  agrees
+  level 2  QWQ  stop, pays (14, 16, 17)  agrees
+  level 2  QQW  stop, pays (17, 14, 16)  agrees
+  level 2  QQQ  stop, pays (15, 15, 15)  agrees
+BIT eps=1/2: E[X] = ['16', '16', '16'] (root 1), E[tau] = ['72', '64'], certified cutoff = 3072
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 12.8217; all bounds hold
+CLOCK eps=1/2: E[X] = ['40421419090144560/2526613564749571', '40421419090144560/2526613564749571', '40421419090144560/2526613564749571'] (root 1), E[tau] = ['4722582649054739562496/2526613564749571', '4667458311439249309696/2526613564749571'], certified cutoff = 60014753
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 15.6114; all bounds hold
+BIT eps=1/10: E[X] = ['16', '16', '16'] (root 1), E[tau] = ['1640', '1600'], certified cutoff = 349867
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 15.2593; all bounds hold
+  cutoff agrees with fixed_game_horizons.py (349867)
+CLOCK eps=1/10: E[X] = ['632974456519733879088/39561762525156135683', '632974456519733879088/39561762525156135683', '632974456519733879088/39561762525156135683'] (root 1), E[tau] = ['9223388925332762610630656000/39561762525156135683', '9201788531232248275402752000/39561762525156135683'], certified cutoff = 37431464825
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 15.7622; all bounds hold
+  cutoff agrees with fixed_game_horizons.py (37431464825)
+BIT eps=1/100: E[X] = ['16', '16', '16'] (root 1), E[tau] = ['160400', '160000'], certified cutoff = 342186667
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 15.7592; all bounds hold
+  cutoff agrees with fixed_game_horizons.py (342186667)
+CLOCK eps=1/100: E[X] = ['633284331418706517686438448/39580356613014290923404803', '633284331418706517686438448/39580356613014290923404803', '633284331418706517686438448/39580356613014290923404803'] (root 1), E[tau] = ['9223372205739759772809304211456000000/39580356613014290923404803', '9221210646799210945403947057152000000/39580356613014290923404803'], certified cutoff = 374144824397305
+  exact best replies at n = [1, 2, 3, 5, 8, 11, 20, 40, 80]: largest regret 15.7962; all bounds hold
+  cutoff agrees with fixed_game_horizons.py (374144824397305)
+BIT eps=1/2: certified cutoff 3072; exact recursion to n=3072: least uniform N for this profile = [2992, 2688] (roots 1, 2)
+BIT eps=1/3: certified cutoff 9984; exact recursion to n=9984: least uniform N for this profile = [9861, 9152] (roots 1, 2)
+PASS: table matches the text rules; moments, finite-horizon best replies and cutoffs agree

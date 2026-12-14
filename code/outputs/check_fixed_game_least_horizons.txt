@@ -1,0 +1,19 @@
+One-bit profile, p = eps/4:
+eps=1/2 one-bit p=1/8: E[tau] = 72, 64; ordinary regret = 1/8; certified cutoff = 3072, 2731; least N = 2992 (level 1), 2688 (level 2); N*eps^3 = 374.0, 336.0
+eps=1/3 one-bit p=1/12: E[tau] = 156, 144; ordinary regret = 1/12; certified cutoff = 9984, 9216; least N = 9861 (level 1), 9152 (level 2); N*eps^3 = 365.2, 339.0
+eps=1/4 one-bit p=1/16: E[tau] = 272, 256; ordinary regret = 1/16; certified cutoff = 23211, 21846; least N = 23045 (level 1), 21760 (level 2); N*eps^3 = 360.1, 340.0
+eps=1/5 one-bit p=1/20: E[tau] = 420, 400; ordinary regret = 1/20; certified cutoff = 44800, 42667; least N = 44592 (level 1), 42560 (level 2); N*eps^3 = 356.7, 340.5
+range of N*eps^3 over these values: 336.00 to 374.00
+Stationary profiles, all three players Q with r1 at level 1 and r2 at level 2:
+eps=1/2 stationary r1=1/3 r2=1/3: E[tau] = 351/139, 243/139; ordinary regret = 39/139; certified cutoff = 182, 91; least N = 25 (level 1), 19 (level 2); N*eps^3 = 3.1, 2.4
+eps=1/3 stationary r1=1/4 r2=1/4: E[tau] = 5824/1639, 4096/1639; ordinary regret = 364/1639; certified cutoff = 505, 224; least N = 64 (level 1), 56 (level 2); N*eps^3 = 2.4, 2.1
+eps=1/4 stationary r1=1/7 r2=1/4: E[tau] = 7216/1303, 17389/5212; ordinary regret = 220/1303; certified cutoff = 1081, 455; least N = 149 (level 1), 102 (level 2); N*eps^3 = 2.3, 1.6
+Grid r2 = 1/a, r1 = 1/b (a <= 400, b <= 10^6, geometric grid); the four profiles with the smallest certified cutoff:
+  eps=1/2, 2312 feasible grid points; (r1, r2) = (1/3, 1/3): cutoff 182, least N 25; (1/3, 1/4): cutoff 191, least N 32; (1/4, 1/3): cutoff 192, least N 37; (1/4, 1/4): cutoff 202, least N 48
+  eps=1/3, 2209 feasible grid points; (r1, r2) = (1/5, 1/4): cutoff 491, least N 84; (1/4, 1/4): cutoff 505, least N 64; (1/6, 1/4): cutoff 507, least N 104; (1/5, 1/3): cutoff 520, least N 63
+  eps=1/4, 2021 feasible grid points; (r1, r2) = (1/7, 1/4): cutoff 1081, least N 149; (1/7, 1/5): cutoff 1083, least N 190; (1/6, 1/4): cutoff 1110, least N 125; (1/6, 1/5): cutoff 1111, least N 159
+Ratio of least N from level 1, one-bit profile / stationary profile above:
+  eps=1/2: 2992 / 25 = 119.7
+  eps=1/3: 9861 / 64 = 154.1
+  eps=1/4: 23045 / 149 = 154.7
+PASS: exact least horizons of the listed profiles computed

@@ -1,0 +1,6 @@
+shortest singleton route d = 2 (three live states, longest route 3)
+eps=1/2 p=1/8: E[tau] = 72 <= (d+1) p^-d = 192; largest exact regret n=5: 9.3938 (bound 230.5250); n=20: 12.7155 (bound 57.7250); n=60: 10.5788 (bound 19.3250); n=150: 6.6723 (bound 7.8050)
+eps=2/5 p=1/10: E[tau] = 110 <= (d+1) p^-d = 300; largest exact regret n=5: 9.4776 (bound 352.1000); n=20: 13.2885 (bound 88.1000); n=60: 12.0151 (bound 29.4333); n=150: 8.6708 (bound 11.8333)
+eps=1/4 p=1/16: E[tau] = 272 <= (d+1) p^-d = 768; largest exact regret n=5: 9.5648 (bound 870.4625); n=20: 13.9591 (bound 217.6625); n=60: 13.9531 (bound 72.5958); n=150: 12.1960 (bound 29.0758)
+eps=1/2, n=400: every deviating average <= L + p
+PASS: reset-DAG one-bit construction on the example

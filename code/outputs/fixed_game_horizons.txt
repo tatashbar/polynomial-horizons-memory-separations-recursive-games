@@ -1,0 +1,17 @@
+k=1; eps=1/10; bit; exact upper cutoff=8534; best replies checked at n=1,2,5,11
+k=1; eps=1/10; clock; exact upper cutoff=34365; best replies checked at n=1,2,5,11
+k=1; eps=1/100; bit; exact upper cutoff=853334; best replies checked at n=1,2,5,11
+k=1; eps=1/100; clock; exact upper cutoff=3431733; best replies checked at n=1,2,5,11
+k=2; eps=1/10; bit; exact upper cutoff=349867; best replies checked at n=1,2,5,11
+k=2; eps=1/10; clock; exact upper cutoff=37431464825; best replies checked at n=1,2,5,11
+k=2; eps=1/100; bit; exact upper cutoff=342186667; best replies checked at n=1,2,5,11
+k=2; eps=1/100; clock; exact upper cutoff=374144824397305; best replies checked at n=1,2,5,11
+k=3; eps=1/10; bit; exact upper cutoff=14003200; best replies checked at n=1,2,5,11
+k=3; eps=1/10; clock; exact upper cutoff=571576888824743187019116; best replies checked at n=1,2,5,11
+k=3; eps=1/100; bit; exact upper cutoff=136875520000; best replies checked at n=1,2,5,11
+k=3; eps=1/100; clock; exact upper cutoff=57143546952728634024443684610160; best replies checked at n=1,2,5,11
+k=4; eps=1/10; bit; exact upper cutoff=560136534; best replies checked at n=1,2,5,11
+k=4; eps=1/10; clock; exact upper cutoff=2631213138225271887927496346497099986650075158300975; best replies checked at n=1,2,5,11
+k=4; eps=1/100; bit; exact upper cutoff=54750208853334; best replies checked at n=1,2,5,11
+k=4; eps=1/100; clock; exact upper cutoff=26307604427438536324448650488417613994878340769101516000193368815661; best replies checked at n=1,2,5,11
+PASS: literal rows, constructions, certified cutoffs, and exact best replies
