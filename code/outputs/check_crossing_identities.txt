@@ -1,0 +1,6 @@
+1. ledger identities: 600 random games and products, all exact identities and inequalities hold
+2. mask classification: 541 (pattern, family) combinations, every one falls under cases (c)-(f)
+3. columns: 6000 random instances (cover 5683, strict cycle 317) and 600 constructed equality cycles
+4. records: 24 phases (381 slots) and 200 periods, all identities exact
+5. G_2: terminal vectors [(14, 16, 17), (15, 15, 15), (16, 16, 16), (16, 17, 14), (17, 14, 16)] ; table facts of the proposition hold
+PASS: ledger, mask classification, columns, records of phases and periods, table of G_2

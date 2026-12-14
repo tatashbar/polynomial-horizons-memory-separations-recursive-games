@@ -1,6 +1,6 @@
 # How Long Does Approximate Equilibrium Take? Polynomial Horizons and Sharp Memory Separations in Recursive Stochastic Games
 
-Tohid Atashbar. Version v1.0, 14 December 2026. Not yet peer reviewed.
+Tohid Atashbar. Version v1.1, 14 December 2026. Not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25183884 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25183885 .
 
@@ -8,6 +8,15 @@ Earlier version. This paper revises *Approximate Nash Equilibrium Without Observ
 Existence Theorem for Binary Three-Player Games with Two Live States*, version 1.3 (13 December
 2026), which remains available unchanged at https://doi.org/10.5281/zenodo.25175666 . The changes
 are listed in `CHANGELOG.md` and in the section "Changes since version 1.3" of the paper.
+
+Version 1.1 adds two theorems on fixed games (a horizon of order epsilon^-2 for each fixed game with
+one live state, and a horizon of order epsilon^-3 for fixed games with two live states in which
+some sequence of stationary discounted equilibria, with discount factors tending to one, keeps the
+crossing probabilities in both directions bounded away from zero), an appendix with a sufficient
+condition (a proper finite interface that satisfies a score condition) for horizons of order
+epsilon^-3 in games with deterministic rows, an appendix with an example on
+branches of discounted equilibria, and three programs. Theorems A, B and C are unchanged. The
+additions are listed in `CHANGELOG.md` and in the section "Changes in version 1.1" of the paper.
 
 This paper is part of a continuing series of studies in game theory and economic theory by the
 author. The current list, with a link to the repository of each paper, is at
@@ -19,12 +28,14 @@ verification).
 
 A paper (`paper/horizon.pdf`, with its LaTeX source `paper/horizon.tex`) and the programs that
 check, in exact rational arithmetic, the literal table of its fixed game, the explicit profiles
-built on the fixed games, the examples on payoff tracking and some elementary steps of the proof of
-the general bound, with their saved outputs.
+built on the fixed games, the examples on payoff tracking, some elementary steps of the proof of the
+general bound, finite identities used in the proof of the cubic horizon under persistent crossings,
+the cases of one lemma of the appendix on finite interfaces on generated instances, and the game of
+the appendix on discounted branches, with their saved outputs.
 
 - `paper/`: the paper and its source.
-- `code/`: the programs (Python, standard library only), the data file `two_state_game.json`, and
-  `README.md`, which describes every program and what it checks.
+- `code/`: the programs (Python, standard library only), the data files `two_state_game.json` and
+  `discounted_branch_game.json`, and `README.md`, which describes every program and what it checks.
 - `code/outputs/`: the saved output of each program, in the file `<name of the program>.txt`.
 
 ## Summary
@@ -50,9 +61,29 @@ each row's absorbing outcomes are merged.
    depend only on the date and the state. Deviations may use the full history in both cases.
 3. More live states (Theorem C). A family with k live levels gives the exponents k+1 and 2^k, with
    least expected delays of orders epsilon^-k and epsilon^-(2^k-1).
-4. Reset-DAG games (Appendix A). For unrestricted play the exponents are set by the shortest route
+4. One live state, fixed game (Section 7, new in version 1.1). For every fixed game with one live
+   state a finite public controller gives a horizon C_G epsilon^-2, with a constant C_G that depends
+   on the game. The game of Theorem C with one live level needs order epsilon^-2 for every
+   independent profile, so the exponent 2 cannot be lowered in general; no bound of order
+   epsilon^-2 uniform over payoff tables is claimed.
+5. Persistent crossings (Section 8, new in version 1.1). A fixed game of the class has a horizon of
+   order epsilon^-3 if some sequence of stationary discounted equilibria, with discount factors
+   tending to one, keeps the probabilities of crossing from each live state to the other bounded away
+   from zero. The profile depends on the public history; no controller size is claimed. The constant
+   depends on the game, through the limit of one such sequence of equilibria. The game of Theorem B
+   does not satisfy this condition.
+6. Reset-DAG games (Appendix A). For unrestricted play the exponents are set by the shortest route
    of singleton moves to a stop, not by the number of live states.
-5. Payoff tracking (Section 7). If regret must be small and the honest average must be close to the
+7. Finite interfaces (Appendix O, new in version 1.1). For games with deterministic rows, a proper
+   finite interface that satisfies a score condition is a sufficient condition for a horizon of
+   order epsilon^-3, with a public controller of countably many modes. The game of Theorem B has no
+   such interface.
+8. A discounted branch (Appendix P, new in version 1.1). A game of the class has a branch of
+   stationary discounted equilibria along which the probability of joint absorption tends to zero,
+   while every ordinary 10^-9-equilibrium from its live state s, in the units of its table (terminal
+   payoffs in [1/10, 4]), absorbs jointly with
+   probability above 10^-5. This limits one method of proof; it is not a lower bound on any horizon.
+9. Payoff tracking (Section 9). If regret must be small and the honest average must be close to the
    profile's own eventual payoff, a horizon linear in 1/epsilon is possible exactly when some exact
    equilibrium has finite payoff-weighted expected absorption time; with a prescribed payoff vector
    the bounds differ by a factor two, and both ends are attained.
@@ -64,7 +95,17 @@ each row's absorbing outcomes are merged.
   states, actions or players, and gives no algorithm polynomial in the bit size of kappa. The
   selector map of version 1.3 is used as proved there.
 - Theorems B and C are proved for one family of constructed games. They give the lower bound D >= 3
-  for Theorem A and no upper bound; the paper does not claim that the general bound is cubic.
+  for Theorem A (and D_1 >= 2 for the one-live-state bound) and no upper bound; the paper does not
+  claim that the general bound is cubic.
+- The quadratic horizon for one live state has a constant that depends on the game; no bound of that
+  order uniform over payoff tables is claimed, and the matching lower bound is proved for one game. The cubic horizon under persistent crossings holds
+  under that condition only, gives no bound on D, and claims no controller size; its constant
+  depends on the game. Whether every fixed game of the class has a horizon of order epsilon^-3 for
+  unrestricted play, and whether some fixed game needs more, are open.
+- The interface appendix covers deterministic rows only, gives no lower bound and no bound on the
+  horizon of Theorem A, its constants depend on the game and on the interface, and its controller
+  has countably many modes. The discounted-branch example is not a lower bound: the game has an exact equilibrium with
+  regret zero at every horizon.
 - The bit is a function of the public history; the paper does not claim that it must be public, that
   observation of past actions is indispensable, or that one bit is the least memory that attains the
   first order. The unrestricted lower bounds cover every independent profile, also with private
@@ -90,9 +131,14 @@ qualitative conclusion of version 1.3; it asserts that a suitable horizon exists
 it. The existence proof of version 1.3 was developed independently; this is not a claim of earlier
 release. The present paper studies the quantities that the existence assertion does not bound. A
 note of E. Gershuni of 12 December 2026, an unformalized proof draft, covers part of the class of
-version 1.3. The paper also relates its results to work on clocks and memory in the Big Match
-(Hansen, Ibsen-Jensen and Neyman) and on patience and value iteration in zero-sum concurrent games;
-see its Section 4.
+version 1.3. A note of B. Cowgill gives, for ordinary quitting games with m players, a horizon of
+order m^2/epsilon^2 for every attainable payoff with constants uniform over normalized payoff
+tables; on ordinary quitting games this is stronger than the quadratic horizon of Section 7. The paper also
+relates its results to work on clocks and memory in the Big Match (Hansen, Ibsen-Jensen and Neyman),
+on patience and value iteration in zero-sum concurrent games, on stationary discounted equilibria
+(Fink; Takahashi), their limits (Sorin) and profiles built from them (notes of B. Cowgill), and on
+absorption paths in quitting games; see its
+Section 4.
 
 ## How to run
 
@@ -118,11 +164,21 @@ folder `code/`:
   horizons.
 - `python3 check_reset_dag_example.py`: the one-bit construction on one reset-DAG game (with
   `--long`, more horizons).
+- `python3 check_crossing_identities.py`: finite identities and a case split used in the proof of
+  the cubic horizon under persistent crossings, and the facts of the fixed game, with outcomes
+  generated from the rules of the games, used to show that it does not have persistent crossings
+  (about 6 seconds).
+- `python3 check_interface_cases.py`: the cases of one lemma of the interface appendix on 6400
+  generated instances, the numbers of one example, and the honest payoff and a product bound of one
+  remark (about 30 seconds).
+- `python3 check_discounted_branch_example.py`: the game of the discounted-branch appendix, read from
+  `discounted_branch_game.json`, its branch at the limit, the constants of the proof and its pure
+  stationary equilibria at three discount factors (about 3 seconds).
 
 All arithmetic is exact (Python fractions), except the horizon scan of
 `check_family_horizons_float.py`. The programs check examples and algebraic steps; they are not
-proofs, no program is a solver, and no program checks the general theorem or any lower bound. The
-saved outputs are in `code/outputs/`.
+proofs, no program is a solver, and no program checks the general theorem, the theorems added in
+version 1.1 or any lower bound. The saved outputs are in `code/outputs/`.
 
 ## How to build the paper
 
@@ -142,4 +198,4 @@ its Executive Board, or IMF management.
 
 ## Licence
 
-Paper, saved outputs, data file and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.
+Paper, saved outputs, data files and text: CC BY 4.0. Programs: MIT License. See `LICENSE`.

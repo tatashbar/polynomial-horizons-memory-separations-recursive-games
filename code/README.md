@@ -2,16 +2,22 @@
 
 The theorems of the paper rest on the written proofs. The programs in this folder check, in exact
 rational arithmetic, the literal payoff table of the fixed two-live-state game, the explicit
-profiles built on it, the two examples on payoff tracking, and a set of elementary identities and
-inequalities used in the proof of the polynomial bound. No program is a solver, and no program
-checks a statement about all games, all profiles or all horizons. In particular the lower bounds
-Theta(eps^-3) and Theta(eps^-4) (and the exponents k+1 and 2^k) are proved in the paper and are not
-inferred from any computation here.
+profiles built on it, the two examples on payoff tracking, a set of elementary identities and
+inequalities used in the proof of the polynomial bound, finite identities used in the proof of the
+cubic horizon under persistent crossings, the cases of the lemma "programs for one run" of the
+appendix on finite proper interfaces on generated instances, and the game of the appendix on
+discounted branches. No program is a solver, and no program checks a statement about all games, all
+profiles or all horizons. In particular the lower bounds Theta(eps^-3) and Theta(eps^-4) (and the
+exponents k+1 and 2^k) are proved in the paper and are not inferred from any computation here, and no
+program checks the polynomial bound, the quadratic horizon for one live state, the cubic horizon
+under persistent crossings, the theorem on finite interfaces or the main statement of the example on
+discounted branches.
 
 ## Requirements and how to run
 
 - Python 3.10 or later, standard library only (`fractions`, `itertools`, `math`, `json`, `argparse`,
-  `sys`). The saved outputs were made with Python 3.11.0 on Windows 11, one core.
+  `random` with fixed seeds, `pathlib`, `sys`). The saved outputs were made with Python 3.11.0 on
+  Windows 11, one core.
 - Run every command from this folder. No program uses the network or writes a file. Each program
   exits with code 0 when its checks hold and stops with an error (nonzero exit code) when one fails.
 - The output of each command is in `outputs/<name>.txt` (only the program's output; the command is
@@ -21,9 +27,12 @@ inferred from any computation here.
 - The programs whose names begin with `check_` reproduce the computed numbers stated in the paper
   (the remark "the separation is asymptotic" on the least horizons of explicit profiles in G_2, the
   comparison in the introduction, the explicit bounds of the two profiles, the payoff-tracking
-  examples and the reset-DAG construction); they are described after the other five programs. Exact
+  examples and the reset-DAG construction) or check the finite steps of the results added in version
+  1.1 (`check_crossing_identities.py`, `check_interface_cases.py`,
+  `check_discounted_branch_example.py`); they are described after the other five programs. Exact
   rational or integer arithmetic is used everywhere except in `check_family_horizons_float.py`,
-  whose horizon scan is in floating point, as the paper states.
+  whose horizon scan is in floating point, as the paper states (`check_interface_cases.py` also
+  turns one exact number into a decimal for printing).
 
 ## The game: `two_state_game.json`
 
@@ -239,3 +248,82 @@ Not checked: other reset-DAG games, the lower bounds, the least horizon of this 
 Command: `python3 check_reset_dag_example.py`. Expected last line:
 `PASS: reset-DAG one-bit construction on the example`. Run time: about 10 s; with `--long` about 45
 s.
+
+## check_crossing_identities.py
+
+Exact arithmetic for the proof of the cubic horizon under persistent crossings. On fixed
+pseudo-random rational instances (fixed seeds) it checks: (1) the ledger of a stationary profile in a
+two-state game (600 random games and products, exact discounted payoffs, the identity g_u = d V_u +
+beta e_u V_u + beta c_u (V_u - V_ubar), the weighted identity for M and its bounds); (2) by
+enumeration, that every pattern of absorbing masks and every family of candidate material masks for
+0 to 3 pure players falls under the cases of the lemma on masks; (3) the arithmetic of columns (6000
+random instances with a nonnegative weighted sum and 600 constructed equality cycles: a covering
+column, or a 3-cycle with heights in (0,1) and V_i = q_i C_i + (1-q_i) V_{i+1}, or equality); (4) the
+record identities of a phase (24 phases, 381 slots) and of a period (200 periods); (5) the facts of G_2,
+with outcomes generated from the rules of the games G_k, used to show that G_2 does not have persistent
+crossings.
+
+Not checked: discounted equilibria (none is computed), the credits, the potential argument, any
+statement about all games.
+
+Command: `python3 check_crossing_identities.py`. Expected last line:
+`PASS: ledger, mask classification, columns, records of phases and periods, table of G_2`. Run time:
+about 6 s.
+
+## check_interface_cases.py
+
+For the lemma "programs for one run" of the appendix on finite proper interfaces. The program
+generates instances of one live state with deterministic rows (6000 with seed 20261214 and 400 in
+which pairs of players can leave, seed 7), in which a rare label of player j has probability
+kappa_j n^(-alpha_j), builds the program of the lemma for each case at eta = 10^-4 and 10^-5, and
+checks exactly that, for the honest product and for every label that is not off-plan, the total
+variation distance of the conditional law of the leaving row from its limit falls at least by the
+factor 10/3 from eta = 10^-4 to eta = 10^-5 (or the label never leaves), that the honest leaving
+probability falls at most by the factor 200, and that both labels of an off-plan player hold against
+the base labels of the other two. It also checks the exact numbers of the example on off-plan labels,
+and the honest payoff and the product bound of the remark on tolerances that fall with the run index
+(not the supremum of the deviations stated there).
+
+Not checked: the lemma for all instances (the rates are pure powers of n and mixed players do not
+move with n), its constants, the theorem on finite interfaces, any statement about horizons, the
+claim that G_2 has no proper interface.
+
+Command: `python3 check_interface_cases.py`. Expected last line: `all checks hold`. Run time: about
+28 s.
+
+## check_discounted_branch_example.py
+
+The example of the appendix on discounted branches: a game H with three players, live states s and
+t and labels W = 0, Q = 1, whose 16 rows are in `discounted_branch_game.json` (one record per state
+and action profile, with the probabilities of staying, crossing and absorption and the terminal
+payoff vector on absorption, as exact fractions; kappa = 1/1000; terminal payoffs in [1/10, 4];
+dividing by 4 gives payoffs in [0,1] and divides every regret by 4). The program
+
+1. checks each row of the data file against the rules of the table, coded from their statement in
+   words;
+2. checks kappa, the payoff range, and that every row in which a player quits is absorbed with
+   probability at least 1/2 and pays that player at least 1, and that against peers who always wait
+   each player gets at most 1 (natives 1);
+3. checks that in the profile in which all players quit every unilateral deviation at date 0 is
+   absorbed at date 0 with the same payoff (regret 0 at every horizon), and that in the perturbed
+   table H^delta it loses delta;
+4. evaluates the eleven equations of the discounted branch at d = 0 and the point (V = 1, z_s =
+   (100,120,35), z_t = (2,1)), checks that all residuals vanish, computes the Jacobian exactly (dual
+   numbers over fractions), checks its block lower triangular form and its determinant
+   -7997/8000000, and computes the first-order coefficients;
+5. derives from the table the vectors used in the occupation lemma and at state t, and checks every
+   numerical constant of the proof of part (b) of the proposition and of the corollary and part (d);
+6. checks the occupation identity and the three inequalities of the occupation lemma on the 694
+   stationary profiles with quit probabilities in {0, 1/3, 1} under which play is absorbed with
+   probability 1;
+7. goes through the 64 pure stationary profiles at beta = 99/100, 999/1000, 9999/10000 (exact
+   values, one-shot deviations) and checks that exactly three of them are stationary discounted
+   equilibria.
+
+Not checked: the branch at any d > 0 (no equation is solved; its existence is the implicit function
+argument of the paper); mixed stationary equilibria other than the branch; any statement about all
+profiles, which is proved in the paper.
+
+Command: `python3 check_discounted_branch_example.py`. Expected last line:
+`PASS: table, class, all-Q profile, branch at d = 0, constants of part (b), occupation identity, pure stationary equilibria`.
+Run time: about 3 s.

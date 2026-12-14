@@ -1,0 +1,250 @@
+[
+  {
+    "state": "s",
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "stay": "1",
+    "cross": "0",
+    "absorb": "0",
+    "payoff": null
+  },
+  {
+    "state": "s",
+    "actions": [
+      0,
+      0,
+      1
+    ],
+    "stay": "0",
+    "cross": "1/2",
+    "absorb": "1/2",
+    "payoff": [
+      "7/5",
+      "1/5",
+      "1"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "19/20",
+      "1",
+      "21/20"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "23/20",
+      "19/20"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      1,
+      0,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      1,
+      1,
+      0
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "s",
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      0,
+      0,
+      0
+    ],
+    "stay": "1",
+    "cross": "0",
+    "absorb": "0",
+    "payoff": null
+  },
+  {
+    "state": "t",
+    "actions": [
+      0,
+      0,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1/10",
+      "1/10",
+      "1"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      0,
+      1,
+      0
+    ],
+    "stay": "0",
+    "cross": "1/1000",
+    "absorb": "999/1000",
+    "payoff": [
+      "1999/999",
+      "1",
+      "3997/2997"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      0,
+      1,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      1,
+      0,
+      0
+    ],
+    "stay": "0",
+    "cross": "1/1000",
+    "absorb": "999/1000",
+    "payoff": [
+      "1",
+      "1499/999",
+      "3997/2997"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      1,
+      0,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "1"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      1,
+      1,
+      0
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "4"
+    ]
+  },
+  {
+    "state": "t",
+    "actions": [
+      1,
+      1,
+      1
+    ],
+    "stay": "0",
+    "cross": "0",
+    "absorb": "1",
+    "payoff": [
+      "1",
+      "1",
+      "4"
+    ]
+  }
+]

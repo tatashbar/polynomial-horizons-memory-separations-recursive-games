@@ -1,0 +1,49 @@
+1. table: the 16 rows of the data file follow the rules of the table
+   s WWW: stay 1, cross 0, absorb 0, payoff -
+   s WWQ: stay 0, cross 1/2, absorb 1/2, payoff (7/5, 1/5, 1)
+   s WQW: stay 0, cross 0, absorb 1, payoff (19/20, 1, 21/20)
+   s WQQ: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   s QWW: stay 0, cross 0, absorb 1, payoff (1, 23/20, 19/20)
+   s QWQ: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   s QQW: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   s QQQ: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   t WWW: stay 1, cross 0, absorb 0, payoff -
+   t WWQ: stay 0, cross 0, absorb 1, payoff (1/10, 1/10, 1)
+   t WQW: stay 0, cross 1/1000, absorb 999/1000, payoff (1999/999, 1, 3997/2997)
+   t WQQ: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   t QWW: stay 0, cross 1/1000, absorb 999/1000, payoff (1, 1499/999, 3997/2997)
+   t QWQ: stay 0, cross 0, absorb 1, payoff (1, 1, 1)
+   t QQW: stay 0, cross 0, absorb 1, payoff (1, 1, 4)
+   t QQQ: stay 0, cross 0, absorb 1, payoff (1, 1, 4)
+2. class: kappa = 1/1000; terminal payoffs in [1/10, 4] (divide by 4 for [0,1]); every row with a Q of i is absorbed w.p. >= 1/2 and pays i >= 1; natives = 1
+3. all-Q: every unilateral deviation at date 0 is absorbed at date 0 with the same payoff (regret 0 at every horizon, weak); in H^delta each deviation loses delta
+4. branch at d = 0: all eleven residuals vanish; Jacobian block lower triangular with diagonal blocks 1,1,1,1,-1,-1/2, det 4-3k/2, det -1/2000; det J = -7997/8000000
+   d/dd V_s1 at 0 = -1  (-1.000000)
+   d/dd V_s2 at 0 = -1  (-1.000000)
+   d/dd V_t1 at 0 = -1001/1000  (-1.001000)
+   d/dd V_t2 at 0 = -1001/1000  (-1.001000)
+   d/dd z_t2 at 0 = -2001/1000  (-2.001000)
+   d/dd z_t1 at 0 = -3001/500  (-6.002000)
+   d/dd V_s3 at 0 = -6001/7997  (-0.750406)
+   d/dd V_t3 at 0 = 3992/7997  (0.499187)
+   d/dd z_s1 at 0 = -1094396263/159940  (-6842.542597)
+   d/dd z_s2 at 0 = -1624884663/159940  (-10159.338896)
+   d/dd z_s3 at 0 = -13154621/159940  (-82.247224)
+   margin of player 3 at t, first order: V_t3'(0) + 1 = 11989/7997
+5. surpluses of the table as used in the occupation lemma and at state t: as stated
+   w_*                            = 0.030863078
+   q_bad                          = 0.003363333
+   w_bar                          = 0.500208219
+   U_3                            = 1.117399330
+   M_*                            = 0.727066057
+   K lower bound                  = 0.016409744
+   P(T_sup finite) lower bound    = 0.008204872
+   D_3                            = 1.119915899
+   D_3 - U_3                      = 0.002516569
+   gain lower bound               = 0.000020648
+   corollary: 1e-5 - 6e-6 = 4e-6; part (d): 5e-10 + 2(1e-10 + 1e-10) <= 1e-9
+6. occupation identity and the three inequalities of the occupation lemma hold on 694 stationary profiles (quit probabilities in {0, 1/3, 1}, play absorbed with probability 1)
+7. beta = 99/100: pure stationary discounted equilibria: s QQQ, t WQW; s QQQ, t QWW; s QQQ, t QQQ
+7. beta = 999/1000: pure stationary discounted equilibria: s QQQ, t WQW; s QQQ, t QWW; s QQQ, t QQQ
+7. beta = 9999/10000: pure stationary discounted equilibria: s QQQ, t WQW; s QQQ, t QWW; s QQQ, t QQQ
+PASS: table, class, all-Q profile, branch at d = 0, constants of part (b), occupation identity, pure stationary equilibria

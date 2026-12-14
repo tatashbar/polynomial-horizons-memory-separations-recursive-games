@@ -1,0 +1,40 @@
+Part 1: case analysis of the lemma "programs for one run" (eta = 10^-4 and 10^-5)
+  generated instances: 6000, failures: 0
+    Case 1                                1075   honest leaving probability of order eta^0 at most
+    Case 2a                                 57   honest leaving probability of order eta^0 at most
+    Case 2b                                424   honest leaving probability of order eta^0 at most
+    Case 2c                                743   honest leaving probability of order eta^1 at most
+    Case 3a                               2102   honest leaving probability of order eta^1 at most
+    Case 3b, no material edge               39   honest leaving probability of order eta^0 at most
+    Case 3b, one material edge (i)          79   honest leaving probability of order eta^2 at most
+    Case 3b, one material edge (ii)         51   honest leaving probability of order eta^1 at most
+    Case 3b, one material edge (iii)       199   honest leaving probability of order eta^2 at most
+    Case 3b, three material edges            5   honest leaving probability of order eta^2 at most
+    Case 3b, two material edges             28   honest leaving probability of order eta^1 at most
+    Case 3c, A and BC material              24   honest leaving probability of order eta^2 at most
+    Case 3c, BC not an edge                634   honest leaving probability of order eta^0 at most
+    Case 3c, off-plan labels               431   honest leaving probability of order eta^1 at most
+    Case 3c, only BC material              109   honest leaving probability of order eta^2 at most
+  instances in which pairs leave: 400, failures: 0
+    Case 3b, no material edge                1   honest leaving probability of order eta^0 at most
+    Case 3b, one material edge (i)          93   honest leaving probability of order eta^2 at most
+    Case 3b, three material edges          194   honest leaving probability of order eta^2 at most
+    Case 3b, two material edges            112   honest leaving probability of order eta^1 at most
+Part 2: the example "why off-plan labels are needed"
+  n =   10: largest score - 1 = 99/1099 (at most 1/n: True)
+  n =  100: largest score - 1 = 9999/1009999 (at most 1/n: True)
+  n = 1000: largest score - 1 = 999999/1000999999 (at most 1/n: True)
+  program at eta = 1/1000: scores of labels that are not off-plan at most 1: True
+  program at eta = 1/1000: rows of part (c) hold: True
+  program at eta = 1/1000: off-plan Q of B pays 2 eta: True
+  program at eta = 1/1000: native of B against (W, W) is 0: True
+  program at eta = 1/1000: (Q, Q, Q) is an exact equilibrium: True
+  grid check at eta = 1/16 :   5043 admissible (a, b, c); largest leaving probability / eta^3 = 18431/8192 (at most 64: True)
+  grid check at eta = 1/32 :   3737 admissible (a, b, c); largest leaving probability / eta^3 = 278527/131072 (at most 64: True)
+  grid check at eta = 1/64 :   2683 admissible (a, b, c); largest leaving probability / eta^3 = 4325375/2097152 (at most 64: True)
+Part 3: the example on tolerances that fall with the run index
+  constant eta = 1/10  : honest payoff of A = 10/19 (formula holds: True); deviation Q at both states: 1
+  constant eta = 1/100 : honest payoff of A = 100/199 (formula holds: True); deviation Q at both states: 1
+  constant eta = 1/1000: honest payoff of A = 1000/1999 (formula holds: True); deviation Q at both states: 1
+  eta_* = 1/100: 1 - prod/2 <= 1/2 + sum/2 for m = 1..200: True; at m = 200 the gain over 1/2 is 0.006150
+all checks hold
